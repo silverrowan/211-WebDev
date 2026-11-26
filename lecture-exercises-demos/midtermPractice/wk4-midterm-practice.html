@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Week4 - Practice Exercise</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "react/jsx-runtime": "https://esm.sh/react@19/jsx-runtime/?dev",
+          "react-dom/client": "https://esm.sh/react-dom@19/client/?dev",
+        }
+      }
+    </script>
+    <script type="module" src="https://esm.sh/tsx"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.hs"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      import { createRoot } from 'react-dom/client';
+      import { useEffect, useState } from 'https://esm.sh/react@19/?dev';
+      import styled from 'https://esm.sh/styled-components@6/?dev';
+    
+      const Course = ({ id, code, title, color }) => (
+        <styledPar color={color} id={id}>{code}&nbsp;{title}</styledPar>
+      );
+
+      const styledPar = styled.p`
+        color: ${ props => props.color }
+      `
+
+      const App = ({ className }) => {
+        const [ courses, setCourses ] = useState([])
+
+        useEffect( () => { // avoids infinite refresh problem w statehook
+
+        }, [])
+
+        async () => {
+          try {
+            const response = 
+              await axios.get('http://10.21.74.1:3001/courses');
+              console.log( respose );
+              // setCourses()
+              const { data } = response; // response contains a bunch more than just the data
+              setCourses(data)
+          } catch (error) {
+            console.log('API error: ' + error);
+          }
+        }
+        
+        // def setCourses () => ()
+
+        return (
+          <div className={className}>
+            {courses.map( course => 
+              <Course
+                key = {course.id}
+                id = {course.id}
+                code = {course.code}
+                title = {course.title}
+                color = {course.color}
+              />
+            )}
+          </div>
+        )
+      }
+
+      const styledApp = styled(App)`
+        padding: 10px;
+        border: 5px solid;
+      `
+      createRoot(document.getElementById('root')).render(<styledApp />);
+    </script>
+  </body>
+</html>

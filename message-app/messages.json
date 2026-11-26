@@ -1,0 +1,17 @@
+{
+  "messages": [
+    {
+      "text": "demo",
+      "id": "seyvvR3e3YE"
+    },
+    {
+      "text": "teatasetastas",
+      "id": "BXo7bHkOBUE"
+    },
+    {
+      "text": "test",
+      "id": "q16PogPZxHI"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

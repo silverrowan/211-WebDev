@@ -1,0 +1,21 @@
+import { useState } from "react";
+
+const EditMessageForm = ({ messageText, modifyMessage }) => {
+    const [ modifiedText, setModifiedText] = useState(messageText);
+
+    const handleFormSubmit = event => {
+        event.preventDefault(); //do not do for ANYTHING other than form submission, but ALWAYS do for form submit
+        modifyMessage(modifiedText);
+    }
+
+    return (
+        <form onSubmit={handleFormSubmit}>
+        <input
+        value={modifiedText}
+        onChange={event => setModifiedText(event.target.value)}
+        />
+        </form>
+    );
+}
+
+export default EditMessageForm;

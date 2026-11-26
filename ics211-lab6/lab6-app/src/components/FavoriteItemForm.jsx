@@ -28,7 +28,7 @@ const FavoriteItemForm = ({ addTea }) => {
             </div>
 
             <div style={{ display:'flex', justifyContent:'center'}}>
-            <StyledButton type="submit">Add Tea</StyledButton>
+            <StyledButton type="submit"  disabled={ ( name && link ) ? false : true }>Add Tea</StyledButton>
             </div>
         </fieldset>
         </form>
@@ -54,6 +54,7 @@ const StyledButton = styled.button`
     border-radius: 0.2em;
     background: #58a linear-gradient(hsla(0, 0%, 100%, 0.2), transparent);
     box-shadow: 0 0.05em 0.25em rgba(0,0,0, 0.5);
+    opacity: ${props=>props.disabled ? 0.5 : 1 }
 `
 
 export default FavoriteItemForm

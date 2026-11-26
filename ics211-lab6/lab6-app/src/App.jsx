@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import styled from 'styled-components'
 import Header from './components/Header'
 import FavoriteItemList from './components/FavoriteItemList'
@@ -6,27 +6,41 @@ import FavoriteItemForm from './components/FavoriteItemForm'
 import StyledFavoriteItemFilter from './components/FavoriteItemFilter'
 
 const App = ({className}) => {
+  
   const [ teas, setTeas ] = useState([
     { id:0, itemName: "Ice Wine Black Tea", itemLink: "https://www.stevesteas.com/products/icewine", color: 'blue'},
     { id:1, itemName: "Rose Congou Tea", itemLink: "https://pippinstea.com/products/china-rose-congou-loose-leaf-tea", color: 'green' },
     { id:2, itemName: "Masala Chai Black Tea", itemLink: "https://pippinstea.com/products/masala-chai-loose-leaf-tea", color: '#8f71e3' }
-  ])
+  ]);
 
-  let idCount = teas.length
+  const idCount = useRef( teas.length );
   
   const addTea = ( teaName, tealink ) => {
-    // event.preventDefault()
-    console.log("addTea received:", teaName, tealink);
+    if( teas.some( tea => tea.itemName.toLowerCase() === teaName.toLowerCase() )) {
+      alert(`${teaName} tea is already in list of teas!`);
+      return;
+    }
     const newTeaObj = {
-        id: idCount++,
+        id: idCount.current++,
         itemName: teaName,
         itemLink: tealink,
         color: getRandomColor()
     } 
 
-    console.log( newTeaObj )
     setTeas( teas.concat(newTeaObj) );
-    console.log( teas )
+  }
+
+  const editTeaName = ( modifiedTeaId, modifiedTeaName ) => {
+    const newTeas = teas.map( tea => 
+      tea.id === modifiedTeaId 
+        ? { ...tea, itemName: modifiedTeaName }
+        : tea
+    );
+    setTeas( newTeas );    
+  }
+
+  const deleteTea = teaId => {
+    setTeas(teas.filter( tea => tea.id !== teaId ));
   }
 
   const getRandomColor = () => {
@@ -64,8 +78,14 @@ const App = ({className}) => {
       <Header />
       <FavoriteItemForm addTea={addTea} />
       <h3>Filter:</h3>
-      <StyledFavoriteItemFilter filterTea={filterTea} setFilterTea={event => setFilterTea(event.target.value)} />
-      <FavoriteItemList teas={teas}/>          
+      <StyledFavoriteItemFilter 
+          filterTea={filterTea} 
+          handleFilterTeaChg={event => setFilterTea(event.target.value)} />
+      <FavoriteItemList 
+          teas={teas} 
+          filterTea={filterTea} 
+          editTeaName={editTeaName} 
+          deleteTea={deleteTea} />          
     </div>
   )
 }

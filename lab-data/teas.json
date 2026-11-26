@@ -1,0 +1,22 @@
+{
+    "teas": [
+        {
+            "id": "0",
+            "itemName": "Ice Wine Black Tea",
+            "itemLink": "https://www.stevesteas.com/products/icewine",
+            "color": "blue"
+        },
+        {
+            "id": "1",
+            "itemName": "Rose Congou Tea",
+            "itemLink": "https://pippinstea.com/products/china-rose-congou-loose-leaf-tea",
+            "color": "green"
+        },
+        {
+            "id": "2",
+            "itemName": "Masala Chai Black Tea",
+            "itemLink": "https://pippinstea.com/products/masala-chai-loose-leaf-tea",
+            "color": "#8f71e3"
+        }
+    ]
+}

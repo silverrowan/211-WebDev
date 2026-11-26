@@ -1,0 +1,7 @@
+{
+    "courses": [
+        { "id": "0", "code": 211, "title":"Web Apps", "color": "purple" },
+        { "id": "1", "code": 226, "title": "Network Programming", "color": "green" },
+        { "id": "2", "code": 228, "title": "Security Fundamentals", "color": "orange" }
+    ]
+}
