@@ -14,5 +14,15 @@ describe('EditMessageForm', () => {
     );
     expect(screen.getByRole('textbox')).toHaveValue('Unit Testing');
   });
-  // more to come
+  
+
+  it('allows Users to type in the input field', async () => {
+  const user = userEvent.setup();
+  render( <EditMessageForm messageText='' modifyMessage={mockModifyMessage} /> );
+
+  const input = screen.getByRole('textbox');
+  await user.type(input, 'Enter text');
+
+  expect(input).toHaveValue('Enter text');
+});
 });
