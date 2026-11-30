@@ -1,15 +1,21 @@
 import { useEffect, useState } from 'react';
 
 import MessageForm from './components/MessageForm';
-import FilterMessage from './components/FilterMessage';
-import DisplayMessages from './components/DisplayMessages';
+
 import messageService from './services/messageService';
 import MessagesContext from './MessagesContext';
+import MessageBoard from './components/MessageBoard';
+import { Routes, Route, useNavigate } from 'react-router'; 
 
 // DONT import grandchild components ( Message, EditMessageForm )
 
 const App = () => {
+
     const [messages, setMessages] = useState([]);
+    const navigate = useNavigate(); //this is a hook, looks diff from the statehooks
+    
+    // const [ showForm, setShowForm ] = useState(false);
+    // const changePage = () => setShowForm(!showForm);
 
     // read/get messages to use for statehook
     useEffect(() => {
@@ -24,19 +30,19 @@ const App = () => {
         })();
     },[]);    
 
-    const [searchMessage, setSearchMessage] = useState('');
-
     // const id = useRef(0); // initialize the ref to 0
 
     const addMessage = async newMessageText => {
         if (messages.some(message =>
             message.text.toLowerCase() === newMessageText.toLowerCase())) {
             alert(`${newMessageText.toLowerCase()} message is already in list of messages!`);
+            useNavigate('/')
         } else {
             try {
                 const newMessageObject =
                 await messageService.create({ text: newMessageText });
                 setMessages(messages.concat(newMessageObject));
+                changePage();
             } catch (error) {
                 console.log('API Error: ' + error);
             }
@@ -76,19 +82,18 @@ const App = () => {
     }
 
     return (
-        <MessagesContext value = { messages }>
-            <MessageForm addMessage={addMessage} />
-            <FilterMessage
-                searchMessage={searchMessage}
-                handleSearchMessageChange=
-                {event => setSearchMessage(event.target.value)}
-            />
-            <DisplayMessages
-                messages={messages}
-                searchMessage={searchMessage}
-                editMessage={editMessage}
-                deleteMessage={deleteMessage}
-            />
+        <MessagesContext value = { {messages, editMessage, deleteMessage} }>
+            {/* { showForm
+                ? <MessageForm addMessage={addMessage} />
+                : <MessageBoard changePage={changePage} />
+                } */}
+            <Routes>
+            <Route path="/" element={<MessageBoard />} />
+            <Route path="/addmessage" element=
+                {<MessageForm addMessage={addMessage} />} />
+            </Routes>                
+            {/* <MessageForm addMessage={addMessage} />
+            <MessageBoard changePage={changePage}/> */}
         </MessagesContext>
     );
 }
