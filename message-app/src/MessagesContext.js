@@ -1,5 +1,5 @@
 import { createContext } from 'react';
 
-const MessageConstext = createContext();
+const MessagesContext = createContext();
 
-export default MessageConstext;
+export default MessagesContext;

@@ -1,12 +1,12 @@
 // import { useState } from "react"; // nope b/c stateless
 import Message from "./Message"; // but do need this!
-import {List} from '@mui/material/list';
-import { useContect } from 'react';
-import { MessagesContext} from '../MessagesContext'
+// import {List} from '@mui/material/List';
+import { useContext } from 'react';
+import MessagesContext from '../MessagesContext'
 
-const DisplayMessages = ({ messages, searchMessage, editMessage, deleteMessage }) => {
+const DisplayMessages = ({ searchMessage }) => {
 
-    const messages = useContect( MessagesContext );
+    const { messages, editMessage, deleteMessage } = useContext( MessagesContext );
 
     const messagesToShow = searchMessage
         ? messages.filter( message => 
@@ -21,8 +21,8 @@ const DisplayMessages = ({ messages, searchMessage, editMessage, deleteMessage }
                 key={message.id}
                 id={message.id}
                 messageText={message.text} 
-                editMessage={editMessage}
-                deleteMessage={deleteMessage}
+                // editMessage={editMessage}
+                // deleteMessage={deleteMessage}
             />
         )}
         {/* </List> */}

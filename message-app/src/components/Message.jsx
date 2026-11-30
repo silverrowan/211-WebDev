@@ -1,7 +1,10 @@
-import { useState } from 'react';
+import { useState, useContext } from 'react';
 import EditMessageForm from './EditMessageForm';
+import MessagesContext from '../MessagesContext';
 
-const Message = ({ id, messageText, editMessage, deleteMessage }) => {
+const Message = ({ id, messageText }) => {
+
+    
     const [ isEditable, setIsEditable ] = useState(false);
 
     const modifyMessage = modifiedText => {

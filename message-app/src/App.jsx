@@ -4,7 +4,7 @@ import MessageForm from './components/MessageForm';
 import FilterMessage from './components/FilterMessage';
 import DisplayMessages from './components/DisplayMessages';
 import messageService from './services/messageService';
-import MessageConstext from './MessagesContext';
+import MessagesContext from './MessagesContext';
 
 // DONT import grandchild components ( Message, EditMessageForm )
 
