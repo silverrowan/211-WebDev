@@ -17,12 +17,23 @@ describe('EditMessageForm', () => {
   
 
   it('allows Users to type in the input field', async () => {
-  const user = userEvent.setup();
-  render( <EditMessageForm messageText='' modifyMessage={mockModifyMessage} /> );
+    const user = userEvent.setup();
+    render( <EditMessageForm messageText='' modifyMessage={mockModifyMessage} /> );
 
-  const input = screen.getByRole('textbox');
-  await user.type(input, 'Enter text');
+    const input = screen.getByRole('textbox');
+    await user.type(input, 'Enter text');
 
-  expect(input).toHaveValue('Enter text');
-});
+    expect(input).toHaveValue('Enter text');
+    });
+
+    it('submits the form with valid input', async () => {
+    const user = userEvent.setup();
+    render( <EditMessageForm messageText='' modifyMessage={mockModifyMessage} /> );
+    
+    const input = screen.getByRole('textbox');
+    await user.type(input, 'Submit text');
+    await user.keyboard('{Enter}'); //we have no button
+    
+    expect(mockModifyMessage).toHaveBeenCalledWith('Submit text');
+    });
 });
