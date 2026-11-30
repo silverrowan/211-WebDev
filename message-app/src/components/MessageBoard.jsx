@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import FilterMessage from "./components/FilterMessage";
-import DisplayMessages from "./components/DisplayMessages";
+// import { useState } from 'react';
+// import FilterMessage from "./components/FilterMessage";
+// import DisplayMessages from "./components/DisplayMessages";
 
-const MessageBoard = () => {
+// const MessageBoard = () => {
 
-  return (
-    // render FilterMessage and DisplayMessages here
-  );
-}
+//   return (
+//     // render FilterMessage and DisplayMessages here
+//   );
+// }
 
-export default MessageBoard;
+// export default MessageBoard;
