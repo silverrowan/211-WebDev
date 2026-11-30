@@ -35,7 +35,7 @@ const App = () => {
         } else {
             try {
                 const newMessageObject =
-                await messageService.create({ text: newMessageText });
+                    await messageService.create({ text: newMessageText });
                 setMessages(messages.concat(newMessageObject));
             } catch (error) {
                 console.log('API Error: ' + error);
