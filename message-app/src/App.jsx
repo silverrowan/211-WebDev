@@ -20,9 +20,12 @@ const App = () => {
                 setMessages(serverMessages);
             } catch (error) {
                 console.log('API Error: ' + error);
+                console.log(error);
+                console.log('Code:', error.code);
+                console.log('Config:', error.config);
             }
         })();
-    },[]);    
+    },[],);    
 
     const [searchMessage, setSearchMessage] = useState('');
 
@@ -76,7 +79,7 @@ const App = () => {
     }
 
     return (
-        <MessagesContext value = { messages }>
+        <MessagesContext value = { {messages, editMessage, deleteMessage}  }>
             <MessageForm addMessage={addMessage} />
             <FilterMessage
                 searchMessage={searchMessage}
@@ -84,7 +87,6 @@ const App = () => {
                 {event => setSearchMessage(event.target.value)}
             />
             <DisplayMessages
-                messages={messages}
                 searchMessage={searchMessage}
                 editMessage={editMessage}
                 deleteMessage={deleteMessage}
@@ -93,4 +95,4 @@ const App = () => {
     );
 }
 
-export default App
+export default App;

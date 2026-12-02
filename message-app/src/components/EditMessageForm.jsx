@@ -10,7 +10,7 @@ const EditMessageForm = ({ messageText, modifyMessage }) => {
 
     return (
         <form onSubmit={handleFormSubmit}>
-        <input
+        <input type='text'
         value={modifiedText}
         onChange={event => setModifiedText(event.target.value)}
         />
