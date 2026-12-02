@@ -30,7 +30,6 @@ const App = () => {
     const [searchMessage, setSearchMessage] = useState('');
 
     // const id = useRef(0); // initialize the ref to 0
-
     const addMessage = async newMessageText => {
         if (messages.some(message =>
             message.text.toLowerCase() === newMessageText.toLowerCase())) {
