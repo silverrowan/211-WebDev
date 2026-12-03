@@ -13,8 +13,10 @@
       "color": "#8f71e3"
     },
     {
-      "itemName": "asdfZX",
-      "id": "tWPs90xRgqs"
+      "itemName": "Ice Wine Black Tea",
+      "itemLink": "demo",
+      "color": "hsl(229, 63%, 58%)",
+      "id": "gAbxEGhM1uM"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
