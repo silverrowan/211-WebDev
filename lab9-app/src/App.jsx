@@ -9,12 +9,15 @@ import axios from 'axios';
 import messageService from './services/teaListService'
 import teaListService from './services/teaListService'
 import TeaContext from './TeaContext'
+import TeaBoard from './TeaBoard'
+
 
 const App = ({className}) => {
   
-    // const teas = useContext(TeaContext);
-
   const [ teas, setTeas ] = useState([]);
+  const [ showForm, setShowForm ] = useState(false);
+
+  const changePage = () => setShowForm(!showForm);
 
   useEffect( () => {
     ( async () => {
@@ -42,6 +45,7 @@ const App = ({className}) => {
                 const newTeaObject = 
                     await teaListService.create({ 'itemName': teaName, 'itemLink':tealink, 'color':getRandomColor() });
                 setTeas(teas.concat(newTeaObject));
+                changePage();
             } catch (error) {
                 console.log('API Error: ' + error);
             }
@@ -100,25 +104,15 @@ const App = ({className}) => {
     const lightness = Math.floor(Math.random() * 16) + 48;
 
     return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
-  };          
-
-  const[ filterTea, setFilterTea ] = useState([]);
+  };
 
   return (
     <div className={className}>
         <TeaContext value = { {teas, editTeaName, deleteTea} } >
             <Header />
-            <FavoriteItemForm addTea={addTea} />
-            <h3>Filter:</h3>
-            <StyledFavoriteItemFilter 
-                filterTea={filterTea} 
-                handleFilterTeaChg={event => setFilterTea(event.target.value)} />
-            <FavoriteItemList 
-                // teas={teas} 
-                filterTea={filterTea} 
-                // editTeaName={editTeaName} 
-                // deleteTea={deleteTea} 
-            />
+            {showForm ? <FavoriteItemForm addTea={addTea} /> : <TeaBoard changePage={changePage} /> }
+            {/* <FavoriteItemForm addTea={addTea} />
+            <TeaBoard /> */}
         </TeaContext>
     </div>
   )
