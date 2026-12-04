@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useContext } from 'react'
 import styled from 'styled-components'
 import Header from './components/Header'
 import FavoriteItemList from './components/FavoriteItemList'
@@ -8,9 +8,12 @@ import { Axis3DIcon, MessagesCircle } from 'lucide-react'
 import axios from 'axios';
 import messageService from './services/teaListService'
 import teaListService from './services/teaListService'
+import TeaContext from './TeaContext'
 
 const App = ({className}) => {
   
+    // const teas = useContext(TeaContext);
+
   const [ teas, setTeas ] = useState([]);
 
   useEffect( () => {
@@ -103,17 +106,20 @@ const App = ({className}) => {
 
   return (
     <div className={className}>
-      <Header />
-      <FavoriteItemForm addTea={addTea} />
-      <h3>Filter:</h3>
-      <StyledFavoriteItemFilter 
-          filterTea={filterTea} 
-          handleFilterTeaChg={event => setFilterTea(event.target.value)} />
-      <FavoriteItemList 
-          teas={teas} 
-          filterTea={filterTea} 
-          editTeaName={editTeaName} 
-          deleteTea={deleteTea} />          
+        <TeaContext value = { teas } >
+            <Header />
+            <FavoriteItemForm addTea={addTea} />
+            <h3>Filter:</h3>
+            <StyledFavoriteItemFilter 
+                filterTea={filterTea} 
+                handleFilterTeaChg={event => setFilterTea(event.target.value)} />
+            <FavoriteItemList 
+                teas={teas} 
+                filterTea={filterTea} 
+                // editTeaName={editTeaName} 
+                // deleteTea={deleteTea} 
+            />
+        </TeaContext>
     </div>
   )
 }

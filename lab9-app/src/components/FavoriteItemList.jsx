@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import FavoriteItem from './FavoriteItem';
 
-const FavoriteItemList = ({ teas, filterTea, editTeaName, deleteTea }) => {
+const FavoriteItemList = ({ teas, filterTea }) => {
 
     const teasToShow = filterTea 
         ? teas.filter( tea => tea.itemName.toLowerCase().includes(filterTea))
@@ -15,11 +15,11 @@ const FavoriteItemList = ({ teas, filterTea, editTeaName, deleteTea }) => {
                     <FavoriteItem 
                             key={tea.id} 
                             id={tea.id} 
-                            itemName={tea.itemName} 
-                            itemLink={tea.itemLink} 
-                            color={tea.color}
-                            editTeaName={editTeaName} 
-                            deleteTea={deleteTea}
+                            // itemName={tea.itemName} 
+                            // itemLink={tea.itemLink} 
+                            // color={tea.color}
+                            // editTeaName={editTeaName} 
+                            // deleteTea={deleteTea}
                             />
                 )}
             </ol>
