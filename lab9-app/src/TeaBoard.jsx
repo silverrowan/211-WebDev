@@ -17,7 +17,7 @@ const TeaBoard = ( {changePage} ) => {
                 filterTea={filterTea} 
                 handleFilterTeaChg={event => setFilterTea(event.target.value)} />
             <Box sx={{ ml: 2, mt: 2, width: 265, display: 'flex', justifyContent: 'flex-end'}}>
-                <Link href='#' onClick={changePage}>Show Tea List</Link>
+                <Link href='#' onClick={changePage}>Add Tea</Link>
             </Box>
             <FavoriteItemList 
                 // teas={teas} 
