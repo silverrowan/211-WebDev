@@ -5,29 +5,29 @@ import { Trash } from 'lucide-react';
 import { useContext } from 'react';
 import TeaContext from '../TeaContext';
 
-const FavoriteItem = ({}) => {
+const FavoriteItem = ({id, itemName, itemLink, color}) => {
 
-    const teas = useContext(TeaContext);
-
+    const {editTeaName, deleteTea} = useContext(TeaContext);
+    
     const [isEditable, setIsEditable] = useState(false);
-
+    
     const modifyTea = modifiedTea => {
-        editTeaName( teas.id, modifiedTea );
+        editTeaName( id, modifiedTea );
         setIsEditable( false );
     }
 
     return (
-        <StyledListItem key={teas.id} color={teas.color} >
+        <StyledListItem key={id} color={color} >
             <b onDoubleClick={ () => setIsEditable(true) } >
                 { isEditable
                     ? <EditTeaForm
-                        itemName={teas.itemName}
+                        itemName={itemName}
                         modifyTea={modifyTea}
                         />
-                    : teas.itemName
+                    : itemName
                 }: </b>  
-            <a href={teas.itemLink}>{teas.itemLink}</a>
-            <Trash style={{marginBottom:'-3px', height: '1em'}} color='red' onClick={ () => deleteTea(teas.id) } />
+            <a href={itemLink}>{itemLink}</a>
+            <Trash style={{marginBottom:'-3px', height: '1em'}} color='red' onClick={ () => deleteTea(id) } />
         </StyledListItem>
     )
 }

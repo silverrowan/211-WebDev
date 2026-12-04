@@ -1,7 +1,11 @@
 import styled from 'styled-components';
 import FavoriteItem from './FavoriteItem';
+import { useContext } from 'react';
+import TeaContext from '../TeaContext';
 
-const FavoriteItemList = ({ teas, filterTea }) => {
+const FavoriteItemList = ({ filterTea }) => {
+
+    const {teas} = useContext(TeaContext);
 
     const teasToShow = filterTea 
         ? teas.filter( tea => tea.itemName.toLowerCase().includes(filterTea))
@@ -15,9 +19,9 @@ const FavoriteItemList = ({ teas, filterTea }) => {
                     <FavoriteItem 
                             key={tea.id} 
                             id={tea.id} 
-                            // itemName={tea.itemName} 
-                            // itemLink={tea.itemLink} 
-                            // color={tea.color}
+                            itemName={tea.itemName} 
+                            itemLink={tea.itemLink} 
+                            color={tea.color}
                             // editTeaName={editTeaName} 
                             // deleteTea={deleteTea}
                             />

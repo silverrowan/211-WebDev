@@ -106,7 +106,7 @@ const App = ({className}) => {
 
   return (
     <div className={className}>
-        <TeaContext value = { teas } >
+        <TeaContext value = { {teas, editTeaName, deleteTea} } >
             <Header />
             <FavoriteItemForm addTea={addTea} />
             <h3>Filter:</h3>
@@ -114,7 +114,7 @@ const App = ({className}) => {
                 filterTea={filterTea} 
                 handleFilterTeaChg={event => setFilterTea(event.target.value)} />
             <FavoriteItemList 
-                teas={teas} 
+                // teas={teas} 
                 filterTea={filterTea} 
                 // editTeaName={editTeaName} 
                 // deleteTea={deleteTea} 
