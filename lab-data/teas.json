@@ -17,18 +17,6 @@
       "itemLink": "demo",
       "color": "hsl(229, 63%, 58%)",
       "id": "gAbxEGhM1uM"
-    },
-    {
-      "itemName": "qwerqewrq",
-      "itemLink": "asdf",
-      "color": "hsl(12, 62%, 61%)",
-      "id": "Po4FRGwBmLI"
-    },
-    {
-      "itemName": "asdf",
-      "itemLink": "asdfasdf",
-      "color": "hsl(260, 59%, 54%)",
-      "id": "gnOht2PSs3Y"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

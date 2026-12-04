@@ -10,14 +10,17 @@ import messageService from './services/teaListService'
 import teaListService from './services/teaListService'
 import TeaContext from './TeaContext'
 import TeaBoard from './TeaBoard'
+import { Routes, Route, useNavigate } from 'react-router'
 
 
 const App = ({className}) => {
   
   const [ teas, setTeas ] = useState([]);
-  const [ showForm, setShowForm ] = useState(false);
 
-  const changePage = () => setShowForm(!showForm);
+  const navigate = useNavigate();
+//   const [ showForm, setShowForm ] = useState(false);
+
+//   const changePage = () => setShowForm(!showForm);
 
   useEffect( () => {
     ( async () => {
@@ -45,7 +48,7 @@ const App = ({className}) => {
                 const newTeaObject = 
                     await teaListService.create({ 'itemName': teaName, 'itemLink':tealink, 'color':getRandomColor() });
                 setTeas(teas.concat(newTeaObject));
-                changePage();
+                navigate('/');
             } catch (error) {
                 console.log('API Error: ' + error);
             }
@@ -110,7 +113,11 @@ const App = ({className}) => {
     <div className={className}>
         <TeaContext value = { {teas, editTeaName, deleteTea} } >
             <Header />
-            {showForm ? <FavoriteItemForm addTea={addTea} /> : <TeaBoard changePage={changePage} /> }
+            <Routes>
+                <Route path="/" element={<TeaBoard/> } />
+                <Route path="/addTea" element={<FavoriteItemForm addTea={addTea}/>} /> 
+            </Routes>
+            {/* {showForm ? <FavoriteItemForm addTea={addTea} /> : <TeaBoard changePage={changePage} /> } */}
             {/* <FavoriteItemForm addTea={addTea} />
             <TeaBoard /> */}
         </TeaContext>

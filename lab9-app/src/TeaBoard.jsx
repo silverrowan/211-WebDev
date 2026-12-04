@@ -1,11 +1,11 @@
 import { useState } from "react";
 import StyledFavoriteItemFilter from "./components/FavoriteItemFilter";
 import FavoriteItemList from "./components/FavoriteItemList";
-// import Box from @mui/material/Box
-import { Box, Link } from '@mui/material'
-// import { Link } from 'react-router'
+import Box from '@mui/material/Box'
+// import { Box, Link } from '@mui/material'
+import { Link } from 'react-router'
 
-const TeaBoard = ( {changePage} ) => {
+const TeaBoard = () => {
 
     const[ filterTea, setFilterTea ] = useState([]);
 
@@ -17,7 +17,7 @@ const TeaBoard = ( {changePage} ) => {
                 filterTea={filterTea} 
                 handleFilterTeaChg={event => setFilterTea(event.target.value)} />
             <Box sx={{ ml: 2, mt: 2, width: 265, display: 'flex', justifyContent: 'flex-end'}}>
-                <Link href='#' onClick={changePage}>Add Tea</Link>
+                <Link to='/addTea'>Add Tea</Link>
             </Box>
             <FavoriteItemList 
                 // teas={teas} 
