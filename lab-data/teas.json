@@ -17,6 +17,12 @@
       "itemLink": "demo",
       "color": "hsl(229, 63%, 58%)",
       "id": "gAbxEGhM1uM"
+    },
+    {
+      "itemName": "asdf",
+      "itemLink": "asdf",
+      "color": "hsl(187, 62%, 60%)",
+      "id": "JWCFuNbtqPM"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

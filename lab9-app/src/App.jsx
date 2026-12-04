@@ -2,7 +2,7 @@ import { useState, useEffect, useContext } from 'react'
 import styled from 'styled-components'
 import Header from './components/Header'
 import FavoriteItemList from './components/FavoriteItemList'
-import FavoriteItemForm from './components/FavoriteItemForm'
+import FavouriteItemFormMUI from './components/FavouriteItemFormMUI'
 import StyledFavoriteItemFilter from './components/FavoriteItemFilter'
 import { Axis3DIcon, MessagesCircle } from 'lucide-react'
 import axios from 'axios';
@@ -115,7 +115,7 @@ const App = ({className}) => {
             <Header />
             <Routes>
                 <Route path="/" element={<TeaBoard/> } />
-                <Route path="/addTea" element={<FavoriteItemForm addTea={addTea}/>} /> 
+                <Route path="/addTea" element={<FavouriteItemFormMUI addTea={addTea}/>} /> 
             </Routes>
             {/* {showForm ? <FavoriteItemForm addTea={addTea} /> : <TeaBoard changePage={changePage} /> } */}
             {/* <FavoriteItemForm addTea={addTea} />
